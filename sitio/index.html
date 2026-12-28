@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Manual de Claribo</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -13,21 +12,37 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:16px}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
 code{overflow-wrap:anywhere;font-size:.9em;background:var(--tint);padding:1px 5px;border-radius:4px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.hero{background:var(--hero);color:#FAFAFA;padding:48px 0 36px}
-.hero h1{font-size:clamp(34px,6vw,50px)}
-.hero p{color:#D4D4D4;max-width:62ch;margin:12px 0 24px}
-.buscar{width:100%;max-width:560px;font:16px Inter,sans-serif;padding:13px 16px;border-radius:10px;border:2px solid transparent;background:#FAFAFA;color:#171717}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{background:var(--hero);color:#FAFAFA;padding:24px 0 20px}
+.hero h1{font-size:clamp(28px,4vw,36px)}
+.hero p{color:#D4D4D4;max-width:none;margin:8px 0 14px}
+.buscar{width:100%;max-width:560px;font:16px Inter,sans-serif;padding:10px 14px;border-radius:10px;border:2px solid transparent;background:#FAFAFA;color:#171717}
 .buscar:focus{outline:none;border-color:#5EB8B3}
-.cuenta{font-size:14px;color:#A3A3A3;margin-top:10px}
-nav.scroll{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
-nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--tint);border-color:var(--brand);color:var(--brand);outline:none}
-nav small{color:var(--muted);margin-left:4px}
-.modulo{padding:40px 0 8px}
+.busqueda{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.busqueda .buscar{flex:1 1 280px}
+.cuenta{font-size:14px;color:#A3A3A3}
+.cuerpo{display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;align-items:start}
+.indice{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:12px 0}
+.indice a{display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:14px;line-height:1.25;padding:7px 10px;border-radius:8px}
+.indice a:hover,.indice a:focus-visible{background:var(--tint);color:var(--brand);outline:none}
+.indice a[aria-current]{background:var(--tint);color:var(--brand);font-weight:600}
+.menu{display:none}
+@media (max-width:899px){
+  html{scroll-padding-top:72px}
+  .cuerpo{display:block}
+  .indice{z-index:5;margin:0 -20px;padding:8px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .menu{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;text-align:left;cursor:pointer}
+  .menu:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+  .menu span{color:var(--brand)}
+  .lista{display:none;padding-top:8px}
+  .indice.abierto .lista{display:block}
+  .indice a{min-height:40px}
+}
+.indice small{flex:none;color:var(--muted);font-weight:500}
+.modulo{padding:20px 0 8px}
 .modulo h2{font-size:clamp(26px,4vw,34px);margin-bottom:8px}
 .lead{color:var(--muted);max-width:70ch;margin:0 0 20px}
 .tarea{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:0 0 14px}
@@ -53,11 +68,15 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 <div class="hero"><div class="wrap">
   <h1>Manual de Claribo</h1>
   <p>Cada tarea tiene sus pasos y un video corto que la muestra de principio a fin. Busca lo que necesitas hacer o elige un módulo.</p>
-  <input id="buscar" class="buscar" type="search" placeholder="Ej.: generar facturas, cargar cartola" aria-label="Buscar en el manual">
-  <div class="cuenta">83 tareas en 12 módulos</div>
+  <div class="busqueda"><input id="buscar" class="buscar" type="search" placeholder="Ej.: generar facturas, cargar cartola" aria-label="Buscar en el manual">
+  <div class="cuenta">83 tareas en 12 módulos</div></div>
 </div></div>
-<nav class="scroll" aria-label="Módulos"><a href="#01-primeros-pasos">Primeros pasos <small>5</small></a><a href="#02-facturacion">Facturación <small>10</small></a><a href="#03-consumos">Consumos <small>6</small></a><a href="#04-conciliacion">Conciliación, Transbank y cheques <small>8</small></a><a href="#05-cobranza">Cobranza y garantías <small>5</small></a><a href="#06-arrendatarios">Arrendatarios y Ficha 360° <small>7</small></a><a href="#07-crm">CRM y cotizaciones <small>8</small></a><a href="#08-contratos">Contratos, disponibilidad y servicios <small>11</small></a><a href="#09-finiquito">Finiquito <small>8</small></a><a href="#10-analisis">Análisis <small>5</small></a><a href="#11-configuracion">Configuración y maestros <small>5</small></a><a href="#12-guias">Guías completas de facturación <small>5</small></a></nav>
-<main class="wrap">
+<div class="wrap cuerpo">
+<nav class="indice" aria-label="Módulos">
+  <button class="menu" type="button" aria-expanded="false" aria-controls="lista"><b id="actual">Módulos</b><span>Ver módulos</span></button>
+  <div class="lista" id="lista"><a href="#01-primeros-pasos"><span>Primeros pasos</span><small>5</small></a><a href="#02-facturacion"><span>Facturación</span><small>10</small></a><a href="#03-consumos"><span>Consumos</span><small>6</small></a><a href="#04-conciliacion"><span>Conciliación, Transbank y cheques</span><small>8</small></a><a href="#05-cobranza"><span>Cobranza y garantías</span><small>5</small></a><a href="#06-arrendatarios"><span>Arrendatarios y Ficha 360°</span><small>7</small></a><a href="#07-crm"><span>CRM y cotizaciones</span><small>8</small></a><a href="#08-contratos"><span>Contratos, disponibilidad y servicios</span><small>11</small></a><a href="#09-finiquito"><span>Finiquito</span><small>8</small></a><a href="#10-analisis"><span>Análisis</span><small>5</small></a><a href="#11-configuracion"><span>Configuración y maestros</span><small>5</small></a><a href="#12-guias"><span>Guías completas de facturación</span><small>5</small></a></div>
+</nav>
+<main>
 <section class="modulo" id="01-primeros-pasos">
   <h2>Primeros pasos</h2><p class="lead">Cómo entrar a Claribo, elegir con qué sociedad trabajar y moverse entre los módulos.</p>
   <article class="tarea" id="01-primeros-pasos--entrar-a-claribo" data-buscar="primeros pasos entrar a claribo abre www.claribo.app en el navegador. escribe tu correo en *correo electrónico* y tu clave en *contraseña*. deja marcado *mantener sesión iniciada* si usas tu propio computador. haz clic en *ingresar*. llegas al *inicio*, con los indicadores de ocupación, contratos y cotizaciones.">
@@ -523,6 +542,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 </section>
 <p class="vacio" id="vacio">Ninguna tarea coincide con la búsqueda.</p>
 </main>
+</div>
 <footer class="wrap">Los videos se grabaron en una base de prueba: los clientes, RUT y montos que aparecen son inventados.</footer>
 <script>
 {
@@ -536,7 +556,36 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
     for (const el of tareas) { const ok = !t || norm(el.dataset.buscar).includes(t); el.hidden = !ok; if (ok) hay++; }
     for (const m of mods) m.hidden = !m.querySelector(".tarea:not([hidden])");
     document.getElementById("vacio").style.display = hay ? "none" : "block";
+    marcar();
   });
+  // Índice de módulos: marca el que se está leyendo y, en pantallas chicas, se abre como menú.
+  const indice = document.querySelector(".indice");
+  const menu = indice.querySelector(".menu");
+  const enlaces = [...indice.querySelectorAll("a")];
+  const abrirMenu = (si) => {
+    indice.classList.toggle("abierto", si);
+    menu.setAttribute("aria-expanded", String(si));
+    menu.querySelector("span").textContent = si ? "Cerrar" : "Ver módulos";
+  };
+  const marcar = () => {
+    const visibles = mods.filter((m) => !m.hidden);
+    const alFinal = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const m = alFinal && scrollY > 0 ? visibles.at(-1) : visibles.findLast((x) => x.getBoundingClientRect().top < 120) ?? visibles[0];
+    for (const a of enlaces) {
+      const es = m && a.hash === "#" + m.id;
+      if (es) { a.setAttribute("aria-current", "true"); document.getElementById("actual").textContent = a.firstChild.textContent; }
+      else a.removeAttribute("aria-current");
+    }
+  };
+  let pendiente = false;
+  addEventListener("scroll", () => {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => { pendiente = false; marcar(); });
+  }, { passive: true });
+  menu.addEventListener("click", () => abrirMenu(!indice.classList.contains("abierto")));
+  for (const a of enlaces) a.addEventListener("click", () => abrirMenu(false));
+  marcar();
   // El video se crea recién al abrirlo, para no descargar todos al cargar la página.
   document.addEventListener("click", (e) => {
     const b = e.target.closest("button.video");
